@@ -1,0 +1,35 @@
+import color
+import color_sensor
+import runloop
+from hub import light_matrix, port
+
+COLOR_SENSOR = port.C
+
+COLOR_NAMES = {
+    color.BLACK: "BLACK",
+    color.MAGENTA: "MAGENTA",
+    color.BLUE: "BLUE",
+    color.AZURE: "AZURE",
+    color.GREEN: "GREEN",
+    color.YELLOW: "YELLOW",
+    color.ORANGE: "ORANGE",
+    color.RED: "RED",
+    color.WHITE: "WHITE",
+}
+
+
+async def main():
+    last_text = None
+
+    while True:
+        detected_color = color_sensor.color(COLOR_SENSOR)
+        text = COLOR_NAMES.get(detected_color, "?")
+
+        if text != last_text:
+            await light_matrix.write(text)
+            last_text = text
+
+        await runloop.sleep_ms(50)
+
+
+runloop.run(main())
