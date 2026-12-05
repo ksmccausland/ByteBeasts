@@ -302,6 +302,8 @@ async def main():
     await drive_straight(5,200)
 
     await motor.run_for_degrees(LEFT_ATTACH,300,1000)
+    # set the moder the fixed position
+    await motor.run_to_absolute_position(LEFT_ATTACH,220,500)
 
         
 
