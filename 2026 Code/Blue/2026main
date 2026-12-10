@@ -9,6 +9,8 @@ MOTOR_INVERT = -1                    # use to invert motors if positve drive dir
 LEFT_DRIVE = port.E                # port of left drive motor
 RIGHT_DRIVE = port.A                # port of right drive motor
 LEFT_ATTACH = port.B                # port of left attachment motor
+LEFT_HOME = 270
+RIGHT_HOME = 270
 RIGHT_ATTACH = port.F                # port of right attachment motor
 COLOR_SENSOR = port.C                # port of the color sensor
 # THE ABOVE VARIABLES WILL CHANGE BASED ON YOUR ROBOT
@@ -253,6 +255,15 @@ async def tank_turn(
 
         sound.beep(2000)
 
+def home_motors(positions, speed=600):
+    moves = [
+        motor.run_to_absolute_position(motor_port, angle, speed)
+        for motor_port, angle in positions
+    ]
+
+    if moves:
+        runloop.run(*moves)
+
 # --- Define your functions for each color ---
 async def action_azure():
     print("Running AZURE function")
@@ -370,13 +381,13 @@ async def action_yellow():
 color_actions = {
     color.AZURE:    ('A', action_azure),
     color.BLACK:    ('K', action_black),
-    color.BLUE:     ('B', action_blue),
+    color.BLUE:    ('B', action_blue),
     color.GREEN:    ('G', action_green),
-    color.MAGENTA:  ('M', action_magenta),
-    color.ORANGE:   ('O', action_orange),
-    color.RED:      ('R', action_red),
+    color.MAGENTA:('M', action_magenta),
+    color.ORANGE:('O', action_orange),
+    color.RED:    ('R', action_red),
     color.WHITE:    ('W', action_white),
-    color.YELLOW:   ('Y', action_yellow)
+    color.YELLOW:('Y', action_yellow)
 }
 
 async def show_color_code():
@@ -397,9 +408,21 @@ async def show_color_code():
 async def main():
     print("Ready... Press left or right button to choose action.")
 
+    # store the last color read by the sensor
+    last_color = color_sensor.color(COLOR_SENSOR)
+
     while True:
         # Read current color
         current_color = color_sensor.color(COLOR_SENSOR)
+
+        # movoe motors to the home position if the attachment is removed
+        if current_color != last_color:
+            last_color = current_color
+            home_motors([
+                (LEFT_ATTACH, LEFT_HOME),
+                (RIGHT_ATTACH, RIGHT_HOME),
+            ])
+            continue
 
         # Check for button press to run the action for the current color
         if button.pressed(button.LEFT) or button.pressed(button.RIGHT):
