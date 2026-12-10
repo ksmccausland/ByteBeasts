@@ -330,29 +330,38 @@ async def action_yellow():
     print("Running YELLOW function")
 
     gear_ratio=int(28/12)
-    lift=180*gear_ratio
+    lift=120*gear_ratio
     lift2=30*gear_ratio
-    stage=-155*gear_ratio
+    stage=-160*gear_ratio
     speed_of_lava_chicken=1000
     pause=200
 
     # drive to twisty root and lower arm
     await drive_straight(-.5)
-    runloop.run(motor.run_for_degrees(LEFT_ATTACH,stage,speed_of_lava_chicken),motor.run_for_degrees(RIGHT_ATTACH,-stage,speed_of_lava_chicken), drive_straight(26,700))
+    await runloop.sleep_ms(pause)
+    runloop.run(motor.run_for_degrees(LEFT_ATTACH,stage,speed_of_lava_chicken, stop=motor.HOLD),motor.run_for_degrees(RIGHT_ATTACH,-stage,speed_of_lava_chicken, stop=motor.HOLD), drive_straight(26,700))
     await runloop.sleep_ms(pause)
 
     # do twisty root
-    runloop.run(motor.run_for_degrees(LEFT_ATTACH,lift,speed_of_lava_chicken),motor.run_for_degrees(RIGHT_ATTACH,-lift,speed_of_lava_chicken))
+    runloop.run(motor.run_for_degrees(LEFT_ATTACH,-stage,speed_of_lava_chicken, stop=motor.HOLD),motor.run_for_degrees(RIGHT_ATTACH,stage,speed_of_lava_chicken, stop=motor.HOLD))
     await runloop.sleep_ms(pause)
 
     #back away from twisty root
-    runloop.run(pivot_turn(45,"r"), motor.run_for_degrees(LEFT_ATTACH,stage,speed_of_lava_chicken, stop=motor.HOLD),motor.run_for_degrees(RIGHT_ATTACH,-stage,speed_of_lava_chicken, stop=motor.HOLD))
+    runloop.run(motor.run_for_degrees(LEFT_ATTACH,-lift,speed_of_lava_chicken, stop=motor.HOLD),motor.run_for_degrees(RIGHT_ATTACH,lift,speed_of_lava_chicken, stop=motor.HOLD))
+    await runloop.sleep_ms(pause)
+    await pivot_turn(35,"r")
+    await runloop.sleep_ms(pause)
+    await drive_straight(4,300)
     await runloop.sleep_ms(pause)
 
+
     #return home
-    #runloop.run( tank_turn(90), motor.run_for_degrees(LEFT_ATTACH,(lift2),speed_of_lava_chicken), motor.run_for_degrees(RIGHT_ATTACH,-(lift2), speed_of_lava_chicken))
-    #await runloop.sleep_ms(pause)
-    #await drive_straight(-26,1000)
+    runloop.run(motor.run_for_degrees(LEFT_ATTACH,(lift),speed_of_lava_chicken), motor.run_for_degrees(RIGHT_ATTACH,(-lift), speed_of_lava_chicken))
+    await runloop.sleep_ms(pause)
+    await pivot_turn(-30,"r")
+    await runloop.sleep_ms(pause)
+    await drive_straight(-27,1000)
+    await runloop.sleep_ms(pause)
 
     #good starting gear position
     runloop.run(motor.run_to_absolute_position(LEFT_ATTACH,242,600),motor.run_to_absolute_position(RIGHT_ATTACH,270,600))
