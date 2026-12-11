@@ -271,7 +271,29 @@ async def action_azure():
 
 async def action_black():
     print("Running BLACK function")
-    #add black code here
+    gear_ratio = int(28/12)
+    pause=400
+    # drive to tree
+    await drive_straight(-.5,300)
+    await motor.run_for_degrees(RIGHT_ATTACH,-20*gear_ratio,500,stop=motor.HOLD)
+    await drive_straight (20,500)
+    runloop.sleep_ms(pause)
+    await pivot_turn(-90,'R',timeout_ms=2000, kp=.8, min_speed=150)
+    runloop.sleep_ms(pause)
+    await drive_straight (6.2,500)
+    runloop.sleep_ms(pause)
+    await pivot_turn(92,'R',timeout_ms=2000, kp=.8, min_speed=150)
+    runloop.sleep_ms(pause)
+
+    # DRIVE INTO TREE
+    await drive_straight(10,500, timeout_ms=1500)
+    runloop.sleep_ms(pause)
+    await motor.run_for_degrees(RIGHT_ATTACH,-45*gear_ratio,500,stop=motor.HOLD)
+    await drive_straight (-5,500, timeout_ms=2000)
+    await motor.run_for_degrees(RIGHT_ATTACH,64*gear_ratio,500,stop=motor.HOLD)
+    await drive_straight (-0.5,1000, timeout_ms=2000)
+    await pivot_turn(-35,'R',timeout_ms=2000)
+    await drive_straight (-30,1000, timeout_ms=2000)
 
 async def action_blue():
     print("Running BLUE function")
