@@ -331,7 +331,14 @@ async def action_orange():
 
 async def action_red():
     print("Running RED function")
-    #add red code here
+    await drive_straight (-0.5,400)
+    await drive_straight(8, 500)
+    await pivot_turn(20,'l')
+    await drive_straight(7, 500)
+    await runloop.sleep_ms(500)
+    await drive_straight(-15, 1000)
+   
+
 
 async def action_white():
     print("Running WHITE function")
