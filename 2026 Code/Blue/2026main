@@ -267,7 +267,24 @@ def home_motors(positions, speed=600):
 # --- Define your functions for each color ---
 async def action_azure():
     print("Running AZURE function")
-    #add azure code here
+    # 1. Drive straight to the box
+    await drive_straight(3.5,500,timeout_ms=6000)
+
+    await pivot_turn(-45,'L', kp=1)
+
+    await drive_straight( 7,350)
+    lift=int(45*28/12)
+    # 2. Go down fully (330 degrees)
+    await motor.run_for_degrees(RIGHT_ATTACH,-lift,200,stop=motor.HOLD)
+
+    # 3. Pause at the bottom for stability
+    # 700ms is just under a full second. Change this number to adjust the pause length.
+    await runloop.sleep_ms(200)
+
+    # 5. Back up and return to base
+    await drive_straight(-17,1000,timeout_ms=5000)
+
+
 
 async def action_black():
     print("Running BLACK function")
