@@ -318,7 +318,27 @@ async def action_blue():
 
 async def action_green():
     print("Running GREEN function")
-    #add green code here
+    # 1. Push forward 15 inches using your exact logic setup
+    await drive_straight(25,600,timeout_ms=3000)
+    await runloop.sleep_ms(300)
+    await drive_straight(-0.5,400,timeout_ms=1000)
+    # 2. Spin left
+    # Adjust '210' up or down if it doesn't give you a clean 90-degree field turn
+    await pivot_turn(65, 'L',min_speed=200)
+
+    await drive_straight(1.5,400)
+
+    await pivot_turn(90,'L',min_speed=200)
+
+    #await drive_straight(-1.5,400)
+
+    await pivot_turn(-110,'R',min_speed=200)
+
+    await drive_straight(-1.5,400)
+
+    await pivot_turn(-20,'R',min_speed=200)
+
+    await drive_straight(-34,1000)
 
 async def action_magenta():
     print("Running MAGENTA function")
