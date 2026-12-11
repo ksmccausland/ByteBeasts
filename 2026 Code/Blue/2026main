@@ -314,24 +314,66 @@ async def action_black():
 
 async def action_blue():
     print("Running BLUE function")
-    #add blue code here
+    pause=200
+
+    #await drive_straight(-.5, 300,timeout_ms=5000)
+    await drive_straight(-.5, 300,timeout_ms=500)
+    await drive_straight(4, 300,timeout_ms=5000)
+    #await drive_straight(9, 300,timeout_ms=5000)
+    #await drive_straight(-16, 500,timeout_ms=5000)
+    await runloop.sleep_ms(pause)
+    await pivot_turn(-60,'r',kp=0.8,timeout_ms=2000)
+    await runloop.sleep_ms(pause)
+    await drive_straight(25, 500,timeout_ms=5000)
+
+    await drive_straight(10, 200,)
+    await runloop.sleep_ms(pause)
+    
+    # turn toward ants
+    await pivot_turn(20,'r',kp=0.3)
+    await runloop.sleep_ms(pause)
+    await pivot_turn(5,'r',kp=0.8,timeout_ms=2000)
+    await drive_straight(13.5, 500,)
+    await drive_straight(9.5, 150,timeout_ms=2500)
+    await drive_straight(-0.9, 500,)
+    await runloop.sleep_ms(1000)
+    await pivot_turn(90,'r')
+    await runloop.sleep_ms(1000)
+    await drive_straight(-15, 1000, timeout_ms=1000)
+    #runloop.sleep_ms(1000)
+    await pivot_turn(-180,'r', kp=0.8, timeout_ms=1000)
+    await drive_straight(3.5, 1000, timeout_ms=1000)
+    await drive_straight(2.5, 1000,timeout_ms=1000)
+    await pivot_turn(-199,'r')
+    await drive_straight(1.5, 1000, timeout_ms=1000)
+    await pivot_turn(90,'r')
+    await drive_straight(30, 1000,)
+
 
 async def action_green():
     print("Running GREEN function")
+    pause = 300
     # 1. Push forward 15 inches using your exact logic setup
     await drive_straight(25,600,timeout_ms=3000)
-    await runloop.sleep_ms(300)
-    await drive_straight(-0.5,400,timeout_ms=1000)
+    await runloop.sleep_ms(pause)
+    await drive_straight(-1,400,timeout_ms=1000)
+    await runloop.sleep_ms(pause)
     # 2. Spin left
     # Adjust '210' up or down if it doesn't give you a clean 90-degree field turn
-    await pivot_turn(65, 'L',min_speed=200)
-
-    await drive_straight(1.5,400)
-
-    await pivot_turn(90,'L',min_speed=200)
-
-    #await drive_straight(-1.5,400)
-
+    await pivot_turn(30, 'L',min_speed=200, kp=.8)
+    await runloop.sleep_ms(pause)
+    await drive_straight(.8,200)
+    await runloop.sleep_ms(pause)
+    await drive_straight(-1,200)
+    await runloop.sleep_ms(pause)
+    await pivot_turn(-15,'R',min_speed=200)
+    await runloop.sleep_ms(pause)
+    await pivot_turn(45,'R',min_speed=300, timeout_ms=1500)
+    await runloop.sleep_ms(pause)
+    await drive_straight(-3,500)
+    await pivot_turn(-45,'R',min_speed=500, timeout_ms=1500)
+    await drive_straight(-30,1000)
+    '''
     await pivot_turn(-110,'R',min_speed=200)
 
     await drive_straight(-1.5,400)
@@ -339,14 +381,14 @@ async def action_green():
     await pivot_turn(-20,'R',min_speed=200)
 
     await drive_straight(-34,1000)
-
+    '''
 async def action_magenta():
     print("Running MAGENTA function")
 
     gear_ratio=int(28/12)
-    lift=180*gear_ratio
-    lift2=30*gear_ratio
-    stage=47
+    lift=-180*gear_ratio
+    lift2=-30*gear_ratio
+    stage=-46
     speed_of_lava_chicken=1000
     pause=200
 
@@ -380,10 +422,6 @@ async def action_magenta():
     await runloop.sleep_ms(pause)
     await drive_straight(-26,1000)
 
-    #good starting gear position
-    runloop.run(motor.run_to_absolute_position(LEFT_ATTACH,242,600),motor.run_to_absolute_position(RIGHT_ATTACH,270,600))
-    await runloop.sleep_ms(10*1000)
-
 async def action_orange():
     print("Running ORANGE function")
     #add orange code here
@@ -396,20 +434,25 @@ async def action_red():
     await drive_straight(7, 500)
     await runloop.sleep_ms(500)
     await drive_straight(-15, 1000)
-   
+
 
 
 async def action_white():
     print("Running WHITE function")
-    #add white code here
+    #drive to trees
+    await drive_straight(10.5,700)
+    #drop creature
+    await motor.run_for_degrees(RIGHT_ATTACH,400,500)
+    await drive_straight(-10,1000)
+
 
 async def action_yellow():
     print("Running YELLOW function")
 
     gear_ratio=int(28/12)
-    lift=120*gear_ratio
-    lift2=30*gear_ratio
-    stage=-160*gear_ratio
+    lift=-120*gear_ratio
+    lift2=-30*gear_ratio
+    stage=160*gear_ratio
     speed_of_lava_chicken=1000
     pause=200
 
@@ -452,7 +495,7 @@ color_actions = {
     color.MAGENTA:('M', action_magenta),
     color.ORANGE:('O', action_orange),
     color.RED:    ('R', action_red),
-    color.WHITE:    ('W', action_white),
+    color.WHITE:    ('T', action_white),
     color.YELLOW:('Y', action_yellow)
 }
 
