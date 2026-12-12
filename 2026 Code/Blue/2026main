@@ -20,6 +20,11 @@ MAX_SPEED = 1000                    # max speed of the robot (DO NOT CHANGE)
 motor_pair.pair(motor_pair.PAIR_1, LEFT_DRIVE, RIGHT_DRIVE)
 DRIVE_PAIR = motor_pair.PAIR_1
 
+async def turn_left_degrees(motor_degrees, speed=300):
+    """Pivots the robot left tightly using your ports."""
+    # steering=-100 spins the robot tightly on its center axis to the left
+    await motor_pair.move_for_degrees(DRIVE_PAIR, int(motor_degrees), -70, velocity=abs(speed))
+
 async def drive_straight(
     distance_in,        # distance to drive in inches
     speed=400,            # speed of robot **NOTE max speed is 1050
@@ -284,8 +289,6 @@ async def action_azure():
     # 5. Back up and return to base
     await drive_straight(-17,1000,timeout_ms=5000)
 
-
-
 async def action_black():
     print("Running BLACK function")
     gear_ratio = int(28/12)
@@ -357,36 +360,28 @@ async def action_blue():
 
 async def action_green():
     print("Running GREEN function")
-    pause = 300
-    # 1. Push forward 15 inches using your exact logic setup
-    await drive_straight(25,600,timeout_ms=3000)
-    await runloop.sleep_ms(pause)
-    await drive_straight(-1,400,timeout_ms=1000)
-    await runloop.sleep_ms(pause)
+        # 1. Push forward 15 inches using your exact logic setup
+    await drive_straight(25,400,timeout_ms=6000)
+
+    await runloop.sleep_ms(300)
+
     # 2. Spin left
     # Adjust '210' up or down if it doesn't give you a clean 90-degree field turn
-    await pivot_turn(30, 'L',min_speed=200, kp=.8)
-    await runloop.sleep_ms(pause)
-    await drive_straight(.8,200)
-    await runloop.sleep_ms(pause)
-    await drive_straight(-1,200)
-    await runloop.sleep_ms(pause)
-    await pivot_turn(-15,'R',min_speed=200)
-    await runloop.sleep_ms(pause)
-    await pivot_turn(45,'R',min_speed=300, timeout_ms=1500)
-    await runloop.sleep_ms(pause)
-    await drive_straight(-3,500)
-    await pivot_turn(-45,'R',min_speed=500, timeout_ms=1500)
-    await drive_straight(-30,1000)
-    '''
-    await pivot_turn(-110,'R',min_speed=200)
+    await turn_left_degrees(65, speed=200)
+
+    await drive_straight(1,400)
+
+    await turn_left_degrees(90,200)
+
+    #await drive_straight(-1.5,400)
+
+    await turn_left_degrees(-110,1000)
 
     await drive_straight(-1.5,400)
 
-    await pivot_turn(-20,'R',min_speed=200)
+    await turn_left_degrees(-20,200)
 
     await drive_straight(-34,1000)
-    '''
 async def action_magenta():
     print("Running MAGENTA function")
 
