@@ -431,9 +431,9 @@ async def action_red():
     await drive_straight (-0.5,400)
     await drive_straight(8, 500)
     await pivot_turn(20,'l')
-    await drive_straight(7, 500)
+    await drive_straight(7, 500, timeout_ms=1000)
     await runloop.sleep_ms(500)
-    await drive_straight(-15, 1000)
+    await drive_straight(-15, 1000, timeout_ms=1500)
 
 
 
