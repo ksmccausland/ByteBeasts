@@ -317,29 +317,34 @@ async def action_blue():
     pause=200
 
     #await drive_straight(-.5, 300,timeout_ms=5000)
-    await drive_straight(-.5, 300,timeout_ms=500)
-    await drive_straight(4, 300,timeout_ms=5000)
+    await drive_straight(-.5, 300,timeout_ms=1000)
+    await runloop.sleep_ms(pause)
+    await drive_straight(3, 300,timeout_ms=5000)
     #await drive_straight(9, 300,timeout_ms=5000)
     #await drive_straight(-16, 500,timeout_ms=5000)
     await runloop.sleep_ms(pause)
-    await pivot_turn(-60,'r',kp=0.8,timeout_ms=2000)
+    await pivot_turn(-62,'r',kp=0.5,timeout_ms=2000)
     await runloop.sleep_ms(pause)
-    await drive_straight(25, 500,timeout_ms=5000)
+    await drive_straight(20, 500,timeout_ms=5000)
 
     await drive_straight(10, 200,)
     await runloop.sleep_ms(pause)
-    
+
     # turn toward ants
     await pivot_turn(20,'r',kp=0.3)
     await runloop.sleep_ms(pause)
     await pivot_turn(5,'r',kp=0.8,timeout_ms=2000)
-    await drive_straight(13.5, 500,)
+    await runloop.sleep_ms(pause)
+    await drive_straight(10, 500,)
     await drive_straight(9.5, 150,timeout_ms=2500)
-    await drive_straight(-0.9, 500,)
+
+    #leave ants
+    await drive_straight(-4, 500,)
     await runloop.sleep_ms(1000)
-    await pivot_turn(90,'r')
+    await pivot_turn(-93,'r')
     await runloop.sleep_ms(1000)
-    await drive_straight(-15, 1000, timeout_ms=1000)
+    await drive_straight(30, 1000, timeout_ms=3000)
+    '''
     #runloop.sleep_ms(1000)
     await pivot_turn(-180,'r', kp=0.8, timeout_ms=1000)
     await drive_straight(3.5, 1000, timeout_ms=1000)
@@ -348,7 +353,7 @@ async def action_blue():
     await drive_straight(1.5, 1000, timeout_ms=1000)
     await pivot_turn(90,'r')
     await drive_straight(30, 1000,)
-
+    '''
 
 async def action_green():
     print("Running GREEN function")
@@ -388,7 +393,7 @@ async def action_magenta():
     gear_ratio=int(28/12)
     lift=-180*gear_ratio
     lift2=-30*gear_ratio
-    stage=-46
+    stage=-55
     speed_of_lava_chicken=1000
     pause=200
 
